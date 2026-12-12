@@ -1,0 +1,42 @@
+[
+  {
+    "EventID": 4625,
+    "TimeCreated": "2026-12-10T11:10:00Z",
+    "Computer": "WIN-APP-02",
+    "TargetUserName": "svc_backup",
+    "IpAddress": "192.0.2.88",
+    "IpPort": 53011
+  },
+  {
+    "EventID": 4625,
+    "TimeCreated": "2026-12-10T11:10:20Z",
+    "Computer": "WIN-APP-02",
+    "TargetUserName": "svc_backup",
+    "IpAddress": "192.0.2.88",
+    "IpPort": 53012
+  },
+  {
+    "EventID": 4625,
+    "TimeCreated": "2026-12-10T11:10:40Z",
+    "Computer": "WIN-APP-02",
+    "TargetUserName": "svc_backup",
+    "IpAddress": "192.0.2.88",
+    "IpPort": 53013
+  },
+  {
+    "EventID": 4624,
+    "TimeCreated": "2026-12-10T11:11:05Z",
+    "Computer": "WIN-APP-02",
+    "TargetUserName": "svc_backup",
+    "IpAddress": "192.0.2.88",
+    "IpPort": 53015
+  },
+  {
+    "EventID": 4688,
+    "TimeCreated": "2026-12-10T11:11:50Z",
+    "Computer": "WIN-APP-02",
+    "TargetUserName": "svc_backup",
+    "NewProcessName": "powershell.exe",
+    "CommandLine": "powershell.exe -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA"
+  }
+]

@@ -1,0 +1,7 @@
+Dec 10 10:01:05 bastion-01 sshd[2410]: Failed password for admin from 198.51.100.42 port 44101 ssh2
+Dec 10 10:01:20 bastion-01 sshd[2412]: Failed password for admin from 198.51.100.42 port 44102 ssh2
+Dec 10 10:01:35 bastion-01 sshd[2414]: Failed password for admin from 198.51.100.42 port 44103 ssh2
+Dec 10 10:01:50 bastion-01 sshd[2416]: Failed password for admin from 198.51.100.42 port 44104 ssh2
+Dec 10 10:02:05 bastion-01 sshd[2418]: Failed password for admin from 198.51.100.42 port 44105 ssh2
+Dec 10 10:02:25 bastion-01 sshd[2420]: Accepted password for admin from 198.51.100.42 port 44109 ssh2
+Dec 10 10:03:10 bastion-01 sudo: admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/bin/cat /etc/shadow

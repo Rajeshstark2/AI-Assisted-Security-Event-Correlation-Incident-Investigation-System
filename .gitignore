@@ -1,0 +1,44 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+*.log
+!data/samples/*.log
+npm-debug.log*
+
+# Runtime Databases, Uploads, Reports & Large Artifacts
+data/*.db
+data/*.db-journal
+data/*.sqlite*
+data/imports/*
+!data/imports/.gitkeep
+data/processed/*
+reports/*.pdf
+reports/*.json
+ml/artifacts/*.joblib
+
+# CIC-IDS2017 Dataset CSVs (exceed GitHub 100 MB file limit; copy manually or download from UNB CIC)
+MachineLearningCVE/
+*.pcap_ISCX.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
