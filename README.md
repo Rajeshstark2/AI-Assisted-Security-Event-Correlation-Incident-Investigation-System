@@ -59,32 +59,52 @@ An integrated cybersecurity research workbench for multi-source security event i
 ### 1. Environment Configuration
 
 Copy `.env.example` to `.env` and adjust `DATABASE_URL` as needed:
+```powershell
+Copy-Item .env.example .env
+```
 - **PostgreSQL (Docker Compose primary target):**
   `DATABASE_URL=postgresql+psycopg://secinvest:secinvest_dev@localhost:5432/secinvest`
-- **Local file SQLite:**
+- **Local file SQLite (default in `.env.example`):**
   `DATABASE_URL=sqlite:///./data/secinvest.db`
 
-### 2. Backend Setup, CIC-IDS2017 ML Training & Startup
+### 2. Backend Setup (`Python 3.11+`) & Database Migrations
 
 ```powershell
 cd backend
-uv venv .venv --python 3.11
-uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+python -m venv .venv
+.\.venv\Scripts\pip.exe install -r requirements.txt
 .\.venv\Scripts\alembic.exe upgrade head
+cd ..
+```
+*(Or using `uv`: `uv venv .venv --python 3.11` and `uv pip install --python .venv\Scripts\python.exe -r requirements.txt`.)*
 
-# Optional CLI step: train & compare Random Forest vs Extra Trees across all 8 CIC-IDS2017 CSVs
+### 3. (Optional) Train CIC-IDS2017 ML Models
+
+Copy `MachineLearningCVE\` (all 8 CSVs) into the project root if setting up on a new machine, then run:
+```powershell
+cd backend
 .\.venv\Scripts\python.exe ..\ml\training\train_cicids2017.py --max-per-class 12000
-
-.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
+cd ..
 ```
 
-### 3. Frontend Setup & Startup
+### 4. Frontend Setup (`Node.js 20+`)
 
 ```powershell
 cd frontend
 npm install
-npm run dev
+cd ..
 ```
+
+### 5. Start Both Backend & Frontend
+
+```powershell
+# Quick start via helper script:
+.\scripts\start_local.ps1
+```
+
+Or run manually in two separate PowerShell terminals from the repository root:
+- **Terminal 1 (Backend):** `cd backend; .\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000`
+- **Terminal 2 (Frontend):** `cd frontend; npm run dev`
 
 Open `http://127.0.0.1:5173` in your browser.
 
